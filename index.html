@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Princess Bluey's Study Quest ✨👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff1493" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+<body>
+  <!-- Floating sparkles container -->
+  <div id="sparkle-layer"></div>
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <section id="welcome-screen" class="screen active">
+    <div class="welcome-card">
+      <div class="castle-banner">🏰✨👑✨🏰</div>
+      <h1 class="title-rainbow">Princess Bluey's</h1>
+      <h2 class="subtitle">Study Quest!</h2>
+      <div class="bluey-float">🐶💙</div>
+      <p class="welcome-msg">
+        Hooray! Welcome to the magical kingdom of learning! 🌈<br/>
+        Answer <b>3 questions</b> to earn a <b>dice roll</b> 🎲<br/>
+        then move your princess across the <b>adventure board</b>!<br/>
+        Save animals 🐶🦄🐰, get your nails done 💅,<br/>
+        dress up 👗, and reach the Castle Ball! 🏰
+      </p>
+      <div class="name-input-row">
+        <label for="player-name">What's your name, princess?</label>
+        <input type="text" id="player-name" placeholder="Type your name..." maxlength="20" />
+      </div>
+      <button id="start-btn" class="big-btn sparkle-btn">✨ Start My Quest! ✨</button>
+    </div>
+  </section>
+
+  <!-- ============ STUDY / QUIZ SCREEN ============ -->
+  <section id="quiz-screen" class="screen">
+    <!-- Top HUD -->
+    <div class="hud">
+      <div class="hud-item" id="hud-name">👑 Princess</div>
+      <div class="hud-item" id="hud-gems">💎 0</div>
+      <div class="hud-item" id="hud-streak">🔥 0</div>
+      <div class="hud-item" id="hud-level">⭐ Level 1</div>
+      <button id="view-board-btn" class="small-btn">🗺️ View Board</button>
+    </div>
+
+    <!-- Progress bar to next dice roll -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+      <span class="progress-label" id="progress-label">Answer 3 questions to roll the dice!</span>
+    </div>
+
+    <!-- Question Card -->
+    <div class="question-card" id="question-card">
+      <div class="question-type-badge" id="question-type-badge">✖️ Times Tables</div>
+      <h2 class="question-text" id="question-text">7 × 8 = ?</h2>
+
+      <div class="answer-row">
+        <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off" />
+        <button id="submit-btn" class="big-btn sparkle-btn">Answer! ✨</button>
+      </div>
+
+      <!-- Multiple choice buttons (used for spelling) -->
+      <div class="choice-grid" id="choice-grid"></div>
+    </div>
+
+    <!-- Praise popup -->
+    <div id="praise-bubble" class="praise-bubble"></div>
+  </section>
+
+  <!-- ============ BOARD GAME SCREEN ============ -->
+  <section id="play-screen" class="screen">
+    <div class="hud">
+      <div class="hud-item" id="hud-name-2">👑 Princess</div>
+      <div class="hud-item" id="hud-gems-2">💎 0</div>
+      <div class="hud-item" id="hud-achievements">🏆 0</div>
+      <button id="back-to-quiz" class="small-btn">⬅ Back to Studying</button>
+    </div>
+
+    <div class="board-game-area">
+      <h2 class="board-title">🏰 Princess Adventure Board! 🏰</h2>
+      <p class="board-instruction" id="board-instruction">Roll the dice to move your princess! 🎲</p>
+
+      <div class="board-wrapper">
+        <div class="board-grid" id="board-grid"></div>
+      </div>
+
+      <div class="dice-area">
+        <button id="dice-btn" class="dice-btn" disabled>🎲</button>
+        <p class="dice-result" id="dice-result"></p>
+      </div>
+
+      <div class="achievements-bar" id="achievements-bar">
+        <span class="achievement-label">🏆 My Collection:</span>
+        <span class="achievement-items" id="achievement-items">Start your adventure!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL UP OVERLAY ============ -->
+  <div id="levelup-overlay" class="overlay">
+    <div class="levelup-card">
+      <div class="levelup-stars">⭐⭐⭐</div>
+      <h1 id="levelup-title">LEVEL UP!</h1>
+      <p id="levelup-msg">You reached a new level!</p>
+      <button id="levelup-continue" class="big-btn sparkle-btn">Yay! Continue! ✨</button>
+    </div>
+  </div>
+
+  <!-- ============ CELEBRATION OVERLAY ============ -->
+  <div id="celebration-overlay" class="overlay">
+    <div class="celebration-card">
+      <div class="celebration-emoji" id="celebration-emoji">🎉</div>
+      <h1 id="celebration-title">AMAZING!</h1>
+      <p id="celebration-msg"></p>
+      <button id="celebration-continue" class="big-btn sparkle-btn">Keep Going! ✨</button>
+    </div>
+  </div>
+
+  <!-- ============ ACTIVITY OVERLAY (Board Game) ============ -->
+  <div id="activity-overlay" class="overlay">
+    <div class="activity-card">
+      <div class="activity-emoji" id="activity-emoji">💅</div>
+      <h2 id="activity-title">Nail Salon Time!</h2>
+      <p id="activity-msg">Pick a nail color for the princess!</p>
+
+      <!-- Choice buttons (shown first for activities) -->
+      <div class="activity-choices" id="activity-choices"></div>
+
+      <!-- Result + continue (shown after choosing) -->
+      <div class="activity-result hidden" id="activity-result">
+        <p id="activity-result-text"></p>
+        <button id="activity-continue" class="big-btn sparkle-btn">Keep Going! ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

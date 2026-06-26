@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#ff69b4" stroke="#ffd700" stroke-width="12"/>
+  <!-- Crown -->
+  <path d="M156 180 L196 130 L216 165 L256 110 L296 165 L316 130 L356 180 L356 210 L156 210 Z" fill="#ffd700" stroke="#daa520" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="196" cy="135" r="10" fill="#ff1493"/>
+  <circle cx="256" cy="115" r="12" fill="#9b59b6"/>
+  <circle cx="316" cy="135" r="10" fill="#0096c7"/>
+  <!-- Princess face -->
+  <circle cx="256" cy="270" r="65" fill="#ffdbe0" stroke="#e8b4bc" stroke-width="3"/>
+  <!-- Eyes -->
+  <circle cx="232" cy="262" r="8" fill="#4a3a2a"/>
+  <circle cx="280" cy="262" r="8" fill="#4a3a2a"/>
+  <!-- Cheeks -->
+  <circle cx="215" cy="285" r="12" fill="#ff9ec4" opacity="0.6"/>
+  <circle cx="297" cy="285" r="12" fill="#ff9ec4" opacity="0.6"/>
+  <!-- Smile -->
+  <path d="M232 290 Q256 310 280 290" fill="none" stroke="#d63384" stroke-width="5" stroke-linecap="round"/>
+  <!-- Hair sides -->
+  <ellipse cx="190" cy="280" rx="25" ry="50" fill="#ffd700"/>
+  <ellipse cx="322" cy="280" rx="25" ry="50" fill="#ffd700"/>
+  <!-- Dress -->
+  <path d="M206 335 L256 370 L306 335 L340 460 L172 460 Z" fill="#9b59b6" stroke="#7d3c98" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Dress collar -->
+  <ellipse cx="256" cy="335" rx="50" ry="12" fill="#b39ddb"/>
+  <!-- Sparkles -->
+  <text x="120" y="150" font-size="30" fill="#ffd700">✨</text>
+  <text x="370" y="150" font-size="30" fill="#ffd700">✨</text>
+  <text x="100" y="380" font-size="24" fill="#ffd700">⭐</text>
+  <text x="390" y="380" font-size="24" fill="#ffd700">⭐</text>
+  <text x="150" y="450" font-size="20" fill="#ffd700">💎</text>
+  <text x="350" y="450" font-size="20" fill="#ffd700">💎</text>
+</svg>

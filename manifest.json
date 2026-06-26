@@ -1,0 +1,18 @@
+{
+  "name": "Princess Bluey's Study Quest",
+  "short_name": "Study Quest",
+  "description": "A fun princess-themed study game for times tables and spelling!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ff9aef",
+  "theme_color": "#ff1493",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
