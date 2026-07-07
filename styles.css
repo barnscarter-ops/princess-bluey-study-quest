@@ -588,6 +588,48 @@ body {
   border-color: var(--bluey-blue);
 }
 
+/* ---- NEW CELL TYPES ---- */
+
+.board-cell.type-treasure {
+  background: linear-gradient(135deg, #ffe4b5, #ffd700);
+  border-color: #e6a800;
+}
+
+.board-cell.type-riddle {
+  background: linear-gradient(135deg, #e8d5f5, #d0a8e8);
+  border-color: var(--deep-purple);
+}
+
+.board-cell.type-trueFalse {
+  background: linear-gradient(135deg, #d0f0c0, #a8e060);
+  border-color: #5a9e2a;
+}
+
+.board-cell.type-story {
+  background: linear-gradient(135deg, #ffecd4, #ffcf9a);
+  border-color: #e07a20;
+}
+
+.board-cell.type-cooking {
+  background: linear-gradient(135deg, #d4f0e8, #a0ddc8);
+  border-color: #2e9970;
+}
+
+.board-cell.type-magic {
+  background: linear-gradient(135deg, #ffd4f8, #f8a0e8);
+  border-color: #c040a8;
+}
+
+.board-cell.type-animalGuess {
+  background: linear-gradient(135deg, #d4ffe8, #a0f0c0);
+  border-color: #30a860;
+}
+
+.board-cell.type-dance {
+  background: linear-gradient(135deg, #ffd4d4, #ff9090);
+  border-color: #e04040;
+}
+
 .board-cell.current {
   border-color: var(--gold);
   border-width: 4px;
