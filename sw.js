@@ -1,7 +1,7 @@
 // Service Worker - Princess Bluey's Study Quest
 // Caches all app files so it works OFFLINE on a Chromebook
 
-const CACHE_NAME = 'princess-bluey-study-quest-v1';
+const CACHE_NAME = 'princess-bluey-study-quest-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,15 @@ const ASSETS = [
   './app.js',
   './manifest.json',
   './icon.svg',
+  './images/birdie.jpg',
+  './images/birdie-bed.jpg',
+  './images/birdie-held.jpg',
+  './images/birdie-up.jpg',
+  './images/small-birdie.jpg',
+  './images/maverick.jpg',
+  './images/maverick-cone.jpg',
+  './images/maverick-creep.jpg',
+  './images/maverick-pose.jpg',
 ];
 
 // Install: cache all assets

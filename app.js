@@ -1469,18 +1469,36 @@ function generateBackgroundSparkles() {
    PUPPY MATCH PUZZLE GAME
    ============================================ */
 
-const PUZZLE_CARDS = [
-  { id: 'birdie',   label: 'Birdie',   img: 'images/birdie.jpg' },
-  { id: 'maverick', label: 'Maverick', img: 'images/maverick.jpg' },
-  { id: 'paw',      label: 'Paw',      emoji: '🐾' },
-  { id: 'flower',   label: 'Flower',   emoji: '🌸' },
-  { id: 'rainbow',  label: 'Rainbow',  emoji: '🌈' },
-  { id: 'bone',     label: 'Bone',     emoji: '🦴' },
-  { id: 'doghouse', label: 'Doghouse', emoji: '🏠' },
-  { id: 'heart',    label: 'Heart',    emoji: '❤️' },
-  { id: 'star',     label: 'Star',     emoji: '⭐' },
-  { id: 'treats',   label: 'Treats',   emoji: '🍖' },
+const BIRDIE_PHOTOS = [
+  'images/birdie.jpg',
+  'images/birdie-bed.jpg',
+  'images/birdie-held.jpg',
+  'images/birdie-up.jpg',
+  'images/small-birdie.jpg',
 ];
+const MAVERICK_PHOTOS = [
+  'images/maverick.jpg',
+  'images/maverick-cone.jpg',
+  'images/maverick-creep.jpg',
+  'images/maverick-pose.jpg',
+];
+
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function buildPuzzleCards() {
+  return [
+    { id: 'birdie',   label: 'Birdie',   img: pickRandom(BIRDIE_PHOTOS) },
+    { id: 'maverick', label: 'Maverick', img: pickRandom(MAVERICK_PHOTOS) },
+    { id: 'paw',      label: 'Paw',      emoji: '🐾' },
+    { id: 'flower',   label: 'Flower',   emoji: '🌸' },
+    { id: 'rainbow',  label: 'Rainbow',  emoji: '🌈' },
+    { id: 'bone',     label: 'Bone',     emoji: '🦴' },
+    { id: 'doghouse', label: 'Doghouse', emoji: '🏠' },
+    { id: 'heart',    label: 'Heart',    emoji: '❤️' },
+    { id: 'star',     label: 'Star',     emoji: '⭐' },
+    { id: 'treats',   label: 'Treats',   emoji: '🍖' },
+  ];
+}
 
 const PuzzleState = {
   deck: [],
@@ -1500,8 +1518,9 @@ function shuffleArray(arr) {
 }
 
 function startPuzzle() {
+  const cards = buildPuzzleCards();
   PuzzleState.deck = shuffleArray(
-    PUZZLE_CARDS.concat(PUZZLE_CARDS).map((c, i) => ({ ...c, cardIndex: i }))
+    cards.concat(cards).map((c, i) => ({ ...c, cardIndex: i }))
   );
   PuzzleState.flipped = [];
   PuzzleState.matched = new Set();
