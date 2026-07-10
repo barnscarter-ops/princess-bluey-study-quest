@@ -706,6 +706,7 @@ const screens = {
   welcome: $('welcome-screen'),
   quiz:    $('quiz-screen'),
   play:    $('play-screen'),
+  puzzle:  $('puzzle-screen'),
 };
 
 /* ============================================
@@ -720,6 +721,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('view-board-btn').addEventListener('click', () => { switchScreen('play'); renderBoard(); });
   $('back-to-quiz').addEventListener('click', () => switchScreen('quiz'));
+
+  $('view-puzzle-btn').addEventListener('click', () => { switchScreen('puzzle'); startPuzzle(); });
+  $('back-to-quiz-from-puzzle').addEventListener('click', () => switchScreen('quiz'));
+  $('puzzle-restart').addEventListener('click', startPuzzle);
   $('dice-btn').addEventListener('click', rollDice);
 
   $('levelup-continue').addEventListener('click', () => { $('levelup-overlay').classList.remove('show'); });
@@ -1458,4 +1463,142 @@ function generateBackgroundSparkles() {
   setInterval(() => {
     if (Math.random() < 0.4) launchSparkles(1);
   }, 800);
+}
+
+/* ============================================
+   PUPPY MATCH PUZZLE GAME
+   ============================================ */
+
+const PUZZLE_CARDS = [
+  { id: 'birdie',   label: 'Birdie',   img: 'images/birdie.jpg' },
+  { id: 'maverick', label: 'Maverick', img: 'images/maverick.jpg' },
+  { id: 'paw',      label: 'Paw',      emoji: '🐾' },
+  { id: 'flower',   label: 'Flower',   emoji: '🌸' },
+  { id: 'rainbow',  label: 'Rainbow',  emoji: '🌈' },
+  { id: 'bone',     label: 'Bone',     emoji: '🦴' },
+  { id: 'doghouse', label: 'Doghouse', emoji: '🏠' },
+  { id: 'heart',    label: 'Heart',    emoji: '❤️' },
+  { id: 'star',     label: 'Star',     emoji: '⭐' },
+  { id: 'treats',   label: 'Treats',   emoji: '🍖' },
+];
+
+const PuzzleState = {
+  deck: [],
+  flipped: [],
+  matched: new Set(),
+  moves: 0,
+  busy: false,
+};
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startPuzzle() {
+  PuzzleState.deck = shuffleArray(
+    PUZZLE_CARDS.concat(PUZZLE_CARDS).map((c, i) => ({ ...c, cardIndex: i }))
+  );
+  PuzzleState.flipped = [];
+  PuzzleState.matched = new Set();
+  PuzzleState.moves = 0;
+  PuzzleState.busy = false;
+  updatePuzzleHud();
+  renderPuzzleGrid();
+}
+
+function updatePuzzleHud() {
+  $('hud-name-3').textContent = `👑 ${State.playerName || 'Princess'}`;
+  $('puzzle-moves').textContent = `🎯 Moves: ${PuzzleState.moves}`;
+  $('puzzle-matches').textContent = `💖 Matches: ${PuzzleState.matched.size / 2} / 10`;
+}
+
+function renderPuzzleGrid() {
+  const grid = $('puzzle-grid');
+  grid.innerHTML = '';
+  PuzzleState.deck.forEach((card, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'puzzle-card';
+    if (PuzzleState.flipped.includes(i) || PuzzleState.matched.has(i)) {
+      cell.classList.add('flipped');
+    }
+    if (PuzzleState.matched.has(i)) cell.classList.add('matched');
+
+    const inner = document.createElement('div');
+    inner.className = 'puzzle-card-inner';
+
+    const back = document.createElement('div');
+    back.className = 'puzzle-card-face puzzle-card-back';
+    back.textContent = '👑';
+
+    const front = document.createElement('div');
+    front.className = 'puzzle-card-face puzzle-card-front';
+    if (card.img) {
+      const img = document.createElement('img');
+      img.src = card.img;
+      img.alt = card.label;
+      img.onerror = () => { front.textContent = card.id === 'birdie' ? '🐕' : '🐺'; };
+      front.appendChild(img);
+    } else {
+      front.textContent = card.emoji;
+    }
+
+    inner.appendChild(back);
+    inner.appendChild(front);
+    cell.appendChild(inner);
+
+    cell.addEventListener('click', () => onPuzzleCardClick(i));
+    grid.appendChild(cell);
+  });
+}
+
+function onPuzzleCardClick(i) {
+  if (PuzzleState.busy) return;
+  if (PuzzleState.matched.has(i)) return;
+  if (PuzzleState.flipped.includes(i)) return;
+  if (PuzzleState.flipped.length >= 2) return;
+
+  PuzzleState.flipped.push(i);
+  renderPuzzleGrid();
+
+  if (PuzzleState.flipped.length === 2) {
+    PuzzleState.moves++;
+    updatePuzzleHud();
+    const [a, b] = PuzzleState.flipped;
+    if (PuzzleState.deck[a].id === PuzzleState.deck[b].id) {
+      PuzzleState.matched.add(a);
+      PuzzleState.matched.add(b);
+      PuzzleState.flipped = [];
+      launchSparkles(10);
+      updatePuzzleHud();
+      renderPuzzleGrid();
+      if (PuzzleState.matched.size === PuzzleState.deck.length) {
+        setTimeout(puzzleWin, 500);
+      }
+    } else {
+      PuzzleState.busy = true;
+      setTimeout(() => {
+        PuzzleState.flipped = [];
+        PuzzleState.busy = false;
+        renderPuzzleGrid();
+      }, 900);
+    }
+  }
+}
+
+function puzzleWin() {
+  launchConfetti(40);
+  $('celebration-emoji').textContent = '🐶💖🐕';
+  $('celebration-title').textContent = 'YOU FOUND ALL THE PUPPIES!';
+  $('celebration-msg').textContent = `You did it in ${PuzzleState.moves} moves! Maverick and Birdie are SO proud! 🐾✨`;
+  $('celebration-overlay').classList.add('show');
+  $('celebration-continue').onclick = () => {
+    $('celebration-overlay').classList.remove('show');
+    $('celebration-continue').onclick = null;
+    startPuzzle();
+  };
 }

@@ -47,6 +47,7 @@
       <div class="hud-item" id="hud-streak">🔥 0</div>
       <div class="hud-item" id="hud-level">⭐ Level 1</div>
       <button id="view-board-btn" class="small-btn">🗺️ View Board</button>
+      <button id="view-puzzle-btn" class="small-btn">🐾 Puppy Match</button>
     </div>
 
     <!-- Progress bar to next dice roll -->
@@ -99,6 +100,25 @@
         <span class="achievement-label">🏆 My Collection:</span>
         <span class="achievement-items" id="achievement-items">Start your adventure!</span>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ PUPPY MATCH PUZZLE SCREEN ============ -->
+  <section id="puzzle-screen" class="screen">
+    <div class="hud">
+      <div class="hud-item" id="hud-name-3">👑 Princess</div>
+      <div class="hud-item" id="puzzle-moves">🎯 Moves: 0</div>
+      <div class="hud-item" id="puzzle-matches">💖 Matches: 0 / 10</div>
+      <button id="back-to-quiz-from-puzzle" class="small-btn">⬅ Back to Studying</button>
+    </div>
+
+    <div class="puzzle-area">
+      <h2 class="puzzle-title">🐾 Maverick &amp; Birdie Puppy Match! 🐾</h2>
+      <p class="puzzle-instruction">Flip two cards and try to find matching pairs! 💖</p>
+
+      <div class="puzzle-grid" id="puzzle-grid"></div>
+
+      <button id="puzzle-restart" class="big-btn sparkle-btn">🔄 Shuffle &amp; Play Again</button>
     </div>
   </section>
 
